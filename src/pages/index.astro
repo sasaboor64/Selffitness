@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Barbell from '../components/Barbell.astro';
 import Base from '../layouts/Base.astro';
+import { getCourse } from '../lib/course';
 import { url } from '../lib/url';
 
-const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
-const first = lessons[0];
+const course = await getCourse();
+const [firstModule] = course;
 ---
 
 <Base>
@@ -13,14 +13,18 @@ const first = lessons[0];
     <div class="words">
       <h1>Load the bar one lesson at a time</h1>
       <p class="lead">
-        Learn to train by yourself in short lessons. Each one ends with something to do at your next
-        workout, and adds a plate when you finish.
+        Learn to train and eat well by yourself, in short lessons. Each one gives you something to try, and adds a plate
+        when you finish.
       </p>
     </div>
-    <Barbell lessons={lessons.map((lesson) => ({ id: lesson.id, order: lesson.data.order }))} />
+    {course.map((module) => (
+      <div data-bar={module.id} hidden={module !== firstModule}>
+        <Barbell lessons={module.lessons.map((lesson) => ({ id: lesson.id, order: lesson.data.order }))} />
+      </div>
+    ))}
     <div class="words go">
-      <a class="button" id="next" href={url(`/lessons/${first.id}/`)}>Start lesson 1</a>
-      <p class="soft" id="count">No lessons finished yet</p>
+      <a class="button" id="next" href={url(`/lessons/${firstModule.lessons[0].id}/`)}>Start lesson 1</a>
+      <p class="soft" id="count">{firstModule.name}: 0 of {firstModule.lessons.length} lessons finished</p>
     </div>
   </section>
 
@@ -29,51 +33,63 @@ const first = lessons[0];
       New to exercise, or have a health condition? <a href={url('/ready/')}>Check you are ready to train</a> first. It takes a minute.
     </p>
 
-    <section class="section">
-      <h2>Training basics</h2>
-      <ol class="lessons">
-        {lessons.map((lesson) => (
-          <li>
-            <a href={url(`/lessons/${lesson.id}/`)} data-lesson={lesson.id}>
-              <span class={`disc disc-${lesson.data.order}`} aria-hidden="true">{lesson.data.order}</span>
-              <span class="about">
-                <strong>{lesson.data.title}</strong>
-                <span class="soft">{lesson.data.outcome}</span>
-                <span class="state">{lesson.data.minutes} min read</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
+    {course.map((module) => (
+      <section class="section" data-module={module.id} data-name={module.name}>
+        <h2>{module.name}</h2>
+        <p class="soft">{module.summary}</p>
+        <ol class="lessons">
+          {module.lessons.map((lesson) => (
+            <li>
+              <a href={url(`/lessons/${lesson.id}/`)} data-lesson={lesson.id}>
+                <span class={`disc plate-${lesson.data.order}`} aria-hidden="true">{lesson.data.order}</span>
+                <span class="about">
+                  <strong>{lesson.data.title}</strong>
+                  <span class="soft">{lesson.data.outcome}</span>
+                  <span class="state">{lesson.data.minutes} min read</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
   </div>
 </Base>
 
 <script>
   import { progress } from '../lib/progress';
 
-  const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-lesson]')];
   const done = new Set((await progress.lessons()).map((lesson) => lesson.lessonId));
 
-  for (const card of cards) {
-    if (!done.has(card.dataset.lesson!)) continue;
-    card.classList.add('done');
-    card.querySelector('.state')!.textContent = 'Finished';
-    document.querySelector(`[data-plate="${card.dataset.lesson}"]`)?.classList.add('loaded');
+  const modules = [...document.querySelectorAll<HTMLElement>('[data-module]')].map((section) => {
+    const cards = [...section.querySelectorAll<HTMLAnchorElement>('[data-lesson]')];
+    for (const card of cards) {
+      if (!done.has(card.dataset.lesson!)) continue;
+      card.classList.add('done');
+      card.querySelector('.state')!.textContent = 'Finished';
+      document.querySelector(`[data-plate="${card.dataset.lesson}"]`)?.classList.add('loaded');
+    }
+    const next = cards.findIndex((card) => !card.classList.contains('done'));
+    return { id: section.dataset.module!, name: section.dataset.name!, cards, next };
+  });
+
+  // Show the first module with something left to do, or the last one when all are finished.
+  const current = modules.find((module) => module.next >= 0) ?? modules.at(-1)!;
+  for (const bar of document.querySelectorAll<HTMLElement>('[data-bar]')) {
+    bar.hidden = bar.dataset.bar !== current.id;
   }
 
-  const finished = cards.filter((card) => card.classList.contains('done')).length;
-  if (finished > 0) {
-    const next = document.querySelector<HTMLAnchorElement>('#next')!;
-    const upcoming = cards.find((card) => !card.classList.contains('done'));
-    document.querySelector('#count')!.textContent = `${finished} of ${cards.length} lessons finished`;
-    if (upcoming) {
-      next.href = upcoming.href;
-      next.textContent = `Start lesson ${cards.indexOf(upcoming) + 1}`;
-    } else {
-      next.href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}log/`;
-      next.textContent = 'Log a workout';
-    }
+  const finished = current.cards.filter((card) => card.classList.contains('done')).length;
+  document.querySelector('#count')!.textContent =
+    `${current.name}: ${finished} of ${current.cards.length} lessons finished`;
+
+  const button = document.querySelector<HTMLAnchorElement>('#next')!;
+  if (current.next >= 0) {
+    button.href = current.cards[current.next].href;
+    button.textContent = `Start lesson ${current.next + 1}`;
+  } else {
+    button.href = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}log/`;
+    button.textContent = 'Log a workout';
   }
 </script>
 
@@ -83,19 +99,17 @@ const first = lessons[0];
   .words .lead { margin-top: 1rem; max-width: 36rem; }
   .hero :global(.bar) { margin-block: 1.75rem; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .section > .soft { margin-top: 0.4rem; }
+  .section > .lessons { margin-top: 0.5rem; }
   .lessons { list-style: none; margin: 0; padding: 0; }
   .lessons li + li { border-top: 2px solid var(--line); }
   .lessons a { display: flex; gap: 1rem; padding: 1.1rem 0; color: inherit; text-decoration: none; }
   .lessons a:hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
   .disc {
     flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
-    border: 3px solid var(--color); font-weight: 800; font-stretch: 120%;
+    border: 3px solid var(--edge, var(--color)); font-weight: 800; font-stretch: 120%;
   }
-  .disc-1 { --color: var(--red); }
-  .disc-2 { --color: var(--blue); }
-  .disc-3 { --color: var(--yellow); }
-  .done .disc { background: var(--color); color: #fff; }
-  .done .disc-3 { color: var(--ink); }
+  .done .disc { background: var(--color); color: var(--on-color); }
   .about { display: grid; gap: 0.2rem; }
   .about strong { font-size: 1.1875rem; line-height: 1.3; }
   .state { font-size: 0.9375rem; font-weight: 650; }

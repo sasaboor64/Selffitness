@@ -1,0 +1,30 @@
+---
+const rows = [
+  { name: 'Creatine', verdict: 'Can help', note: 'A few more reps in hard sets, over time' },
+  { name: 'Caffeine', verdict: 'Can help', note: 'More drive for a session, but can cost you sleep' },
+  { name: 'Protein powder', verdict: 'Convenient', note: 'Only food in another form' },
+  { name: 'Amino acids (BCAA)', verdict: 'Skip', note: 'Little to add if you eat enough protein' },
+  { name: 'Testosterone boosters', verdict: 'Skip', note: 'No good evidence, and some carry real risks' },
+];
+---
+
+<figure>
+  <dl>
+    {rows.map((row) => (
+      <div>
+        <dt>{row.name}</dt>
+        <dd><strong class={row.verdict === 'Skip' ? 'skip' : 'fine'}>{row.verdict}.</strong> {row.note}.</dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+
+<style>
+  dl { margin: 0; background: var(--sheet); font-size: 1rem; line-height: 1.45; }
+  dl div { padding: 0.75rem 0.9rem; }
+  dl div + div { border-top: 1px solid var(--line); }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .fine { color: var(--green); }
+  .skip { color: var(--red); }
+</style>

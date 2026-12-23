@@ -1,0 +1,98 @@
+---
+title: Find how much you need
+module: eating-for-training
+order: 4
+outcome: Use your own weight trend to tell if you eat too much, too little or about enough.
+minutes: 6
+quiz:
+  - id: fym-maintenance
+    prompt: Your average weight has stayed the same for three weeks. What does that tell you?
+    options:
+      - You are eating about as much as you use
+      - You are not eating enough protein
+      - Your scale is broken
+    answer: 0
+    explain: A steady average means energy in and energy out are in balance. That amount of food is your maintenance.
+  - id: fym-overnight
+    prompt: You weigh 1 kg more than yesterday, after a salty restaurant dinner. What is the likely reason?
+    options:
+      - You gained 1 kg of fat
+      - You gained 1 kg of muscle
+      - Your body is holding more water and food
+    answer: 2
+    explain: Water and food in your gut can move your weight by a kilogram or more in a day. Body fat changes far more slowly.
+  - id: fym-compare
+    prompt: Which two numbers should you compare?
+    options:
+      - Monday morning and Monday evening
+      - This week's average and last week's average
+      - Today and your lowest weight ever
+    answer: 1
+    explain: Averages smooth out the daily jumps, so you can see the real direction.
+  - id: fym-calculator
+    prompt: An online calculator says you need 2,400 kcal a day. How should you use it?
+    options:
+      - As a rough starting guess to check against your weight trend
+      - As an exact target you must hit
+      - As proof that you eat too much
+    answer: 0
+    explain: Calculators use averages from other people. Your own trend is better evidence about you.
+task:
+  id: fym-task
+  title: Get your first weekly average
+  detail: If you are comfortable with a scale, weigh yourself on three mornings this week, before breakfast. Add the three numbers and divide by three. If you would rather not, note how your clothes fit and how your workouts feel.
+---
+
+import WeightTrend from '../../components/WeightTrend.astro';
+
+Your body uses energy all day, even when you sleep. Food puts energy back in. Over weeks, the balance between the two decides whether your body weight rises, falls or stays the same.
+
+Energy in food is measured in **kilocalories**, written as kcal and usually just called calories. A gram of protein or carbohydrate has about 4 kcal, and a gram of fat has about 9.
+
+## Maintenance
+
+The amount of food that keeps your weight steady is called your **maintenance**. It depends on your size, how much muscle you carry, how active your day is and how hard you train.
+
+A calculator can guess it from your height, weight and age. The guess is often wrong by a few hundred calories, because it cannot see how you live. A builder and an office worker of the same size need very different amounts.
+
+There is a better test, and you already own the equipment.
+
+## Let your weight tell you
+
+If your weight holds steady over two to three weeks, you are eating at maintenance. If it climbs, you are eating more than you use. If it drops, you are eating less.
+
+The catch is that your weight jumps around from day to day. Water, salt, a late dinner, a hard workout or a menstrual cycle can shift it by a kilogram or more, with no change in body fat. One reading tells you very little.
+
+<WeightTrend />
+
+So use an average:
+
+1. **Weigh yourself on at least three mornings a week**, after the toilet and before breakfast.
+2. **Add the numbers and divide** by how many there are.
+3. **Compare one week's average with the next.** Ignore the single days.
+4. **Wait for two or three weeks** before you decide anything.
+
+If your periods affect your weight, compare the same week of each month.
+
+## You may not need to count
+
+Counting calories is one tool, and it is optional. It can teach you which foods are heavier in energy than they look. Some people find it useful for a week or two, and others find it stressful.
+
+You can make changes without it. Eat the way you do now, watch the average, then change one thing. A smaller scoop of rice, one more glass of milk or one less sweet tea a day is a real adjustment, as long as you do it most days.
+
+## When the scale is not for you
+
+If weighing yourself makes you anxious or affects what you allow yourself to eat, leave the scale alone. You can follow other signs:
+
+- how your clothes fit
+- whether the weights in your log are going up
+- your energy, sleep and mood
+- a photo or a waist measurement once a month
+
+If thoughts about food or weight are taking over your day, please speak to a doctor or someone you trust. That matters more than any training goal.
+
+## What to do with the answer
+
+You now know which way your weight is moving. For many beginners, the best plan is to stay near maintenance, eat enough protein and train well. In the first months it is quite possible to gain muscle and lose some fat at the same time.
+
+If you do want your weight to change, the next lesson shows how to do it slowly.

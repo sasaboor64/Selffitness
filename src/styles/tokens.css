@@ -15,3 +15,11 @@
   --gap: 1.25rem;
   --column: 40rem;
 }
+
+/* Lesson 1 is the biggest plate on the bar, and each one after it is smaller. */
+.plate-1 { --color: var(--red); --on-color: #fff; --size: 11rem; }
+.plate-2 { --color: var(--blue); --on-color: #fff; --size: 9.6rem; }
+.plate-3 { --color: var(--yellow); --on-color: var(--ink); --size: 8.2rem; }
+.plate-4 { --color: var(--green); --on-color: #fff; --size: 7rem; }
+.plate-5 { --color: var(--sheet); --on-color: var(--ink); --size: 5.9rem; --edge: var(--ink); }
+.plate-6 { --color: var(--ink); --on-color: #fff; --size: 4.9rem; }

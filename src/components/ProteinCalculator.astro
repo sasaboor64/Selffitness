@@ -1,0 +1,39 @@
+---
+---
+
+<form class="calc" id="protein">
+  <label for="body-weight">Your body weight, kg</label>
+  <div class="row">
+    <input type="number" id="body-weight" inputmode="decimal" min="35" max="250" step="any" required />
+    <button class="button" type="submit" disabled>Show my range</button>
+  </div>
+  <p id="protein-result" role="status"></p>
+  <p class="soft">Your weight is not saved or sent anywhere.</p>
+</form>
+
+<script>
+  import { proteinTarget } from '../lib/protein';
+
+  const form = document.querySelector<HTMLFormElement>('#protein')!;
+  const input = form.querySelector('input')!;
+  const result = form.querySelector('#protein-result')!;
+
+  form.querySelector('button')!.disabled = false;
+  input.addEventListener('input', () => {
+    result.textContent = '';
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const target = proteinTarget(input.valueAsNumber);
+    if (target) result.textContent = `Aim for ${target.low} to ${target.high} g of protein a day.`;
+  });
+</script>
+
+<style>
+  .calc { padding: 1.1rem; background: var(--sheet); border-left: 6px solid var(--blue); }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 0.4rem 0.6rem; }
+  input { flex: 1 1 7rem; }
+  #protein-result { font-size: 1.25rem; font-weight: 750; line-height: 1.35; }
+  #protein-result:empty { display: none; }
+  .soft { font-size: 1rem; }
+</style>

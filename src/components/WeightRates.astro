@@ -1,0 +1,24 @@
+---
+const rows = [
+  { weight: 60, gain: '150 to 300 g', lose: '300 to 600 g' },
+  { weight: 70, gain: '175 to 350 g', lose: '350 to 700 g' },
+  { weight: 80, gain: '200 to 400 g', lose: '400 to 800 g' },
+  { weight: 100, gain: '250 to 500 g', lose: '500 g to 1 kg' },
+];
+---
+
+<figure>
+  <table>
+    <thead><tr><th>Body weight</th><th>Gain a week</th><th>Lose a week</th></tr></thead>
+    <tbody>{rows.map((row) => <tr><td>{row.weight} kg</td><td>{row.gain}</td><td>{row.lose}</td></tr>)}</tbody>
+  </table>
+  <figcaption class="soft">Aim for the lower end unless you have a good reason not to.</figcaption>
+</figure>
+
+<style>
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.65rem 0.6rem; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: var(--ink); color: #fff; font-weight: 650; }
+  td:first-child { font-weight: 700; }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; line-height: 1.45; }
+</style>

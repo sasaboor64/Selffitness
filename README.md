@@ -25,6 +25,7 @@ Every push to `main` that passes the tests is published to GitHub Pages.
 | Path | What it holds |
 | --- | --- |
 | `src/content/lessons` | Lessons, each with its outcome, quiz and gym task |
+| `src/config/modules.ts` | The modules and their order |
 | `src/content/exercises` | Exercise pages |
 | `src/content.config.ts` | Rules every lesson and exercise must meet, or the build fails |
 | `src/lib/progress` | The only code that reads or writes progress |

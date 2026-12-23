@@ -1,0 +1,41 @@
+---
+const foods = [
+  { food: 'Chicken breast, cooked', amount: '100 g', protein: 31 },
+  { food: 'Soya chunks', amount: '50 g dry', protein: 26 },
+  { food: 'Fish, cooked', amount: '100 g', protein: 22 },
+  { food: 'Paneer', amount: '100 g', protein: 19 },
+  { food: 'Thick dal or lentils, cooked', amount: '200 g', protein: 15 },
+  { food: 'Eggs', amount: '2 large', protein: 13 },
+  { food: 'Tofu', amount: '150 g', protein: 12 },
+  { food: 'Milk', amount: '250 ml', protein: 9 },
+  { food: 'Plain curd or yoghurt', amount: '200 g', protein: 7 },
+  { food: 'Rice, cooked', amount: '150 g', protein: 4 },
+];
+const most = foods[0].protein;
+---
+
+<figure>
+  <table>
+    <thead><tr><th>Food</th><th>Amount</th><th>Protein</th></tr></thead>
+    <tbody>
+      {foods.map((row) => (
+        <tr>
+          <td>{row.food}</td>
+          <td>{row.amount}</td>
+          <td class="grams"><span class="bar" style={`width: ${(row.protein / most) * 100}%`}></span><span>{row.protein} g</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption class="soft">Rounded figures. Brands and recipes vary, and thin dal has less than thick dal.</figcaption>
+</figure>
+
+<style>
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 1rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: var(--ink); color: #fff; font-weight: 650; }
+  .grams { width: 30%; font-weight: 700; }
+  .grams span { display: block; }
+  .bar { height: 0.4rem; margin-bottom: 0.2rem; background: var(--red); border-radius: 2px; }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; line-height: 1.45; }
+</style>

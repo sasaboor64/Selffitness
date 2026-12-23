@@ -39,11 +39,31 @@ test('finishing a lesson loads a plate and moves on to the next lesson', async (
   await page.getByLabel('I did this').check();
   await expect(page.getByText('Saved to your progress.')).toBeVisible();
   await page.goto('./');
-  await expect(page.getByText('1 of 3 lessons finished')).toBeVisible();
+  await expect(page.getByText('Training basics: 1 of 3 lessons finished')).toBeVisible();
   await expect(page.locator('.hero .loaded')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Start lesson 2' })).toBeVisible();
   await page.goto('lessons/sets-reps-and-rest/');
   await expect(page.getByLabel('I did this')).toBeChecked();
+});
+
+test('finishing a module moves the home page on to nutrition', async ({ page }) => {
+  for (const id of ['sets-reps-and-rest', 'choose-the-right-weight', 'progress-from-your-log']) {
+    await page.goto(`lessons/${id}/`);
+    await passQuiz(page);
+  }
+  await page.getByRole('link', { name: 'Next: What food does for training' }).click();
+  await expect(page.getByText('This is general advice for healthy adults.')).toBeVisible();
+  await page.goto('./');
+  await expect(page.getByText('Eating for training: 0 of 6 lessons finished')).toBeVisible();
+  await expect(page.locator('.hero .bar:visible')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Start lesson 1' })).toHaveAttribute('href', /what-food-does/);
+});
+
+test('the protein calculator turns body weight into a daily range', async ({ page }) => {
+  await page.goto('lessons/set-your-protein/');
+  await page.getByLabel('Your body weight, kg').fill('70');
+  await page.getByRole('button', { name: 'Show my range' }).click();
+  await expect(page.getByText('Aim for 100 to 140 g of protein a day.')).toBeVisible();
 });
 
 test('the log remembers last time and says what to do next', async ({ page }) => {
@@ -82,7 +102,7 @@ test('a backup restores fully in a second browser', async ({ page, browser }) =>
   );
   await second.getByRole('button', { name: 'Replace my progress' }).click();
   await expect(second.getByText('Backup restored.')).toBeVisible();
-  await expect(second.getByText('1 of 3 lessons finished')).toBeVisible();
+  await expect(second.getByText('1 of 9 lessons finished')).toBeVisible();
   await expect(second.getByText('1 exercise logged')).toBeVisible();
   await context.close();
 });
@@ -150,6 +170,6 @@ test('every page fits a small phone and has no broken links', async ({ page, bas
       }
     }
   }
-  expect(queue.length).toBeGreaterThan(12);
+  expect(queue.length).toBeGreaterThan(18);
   expect(errors).toEqual([]);
 });
