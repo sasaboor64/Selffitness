@@ -1,0 +1,17 @@
+/* Colours follow the plates in a gym: red, blue and yellow against steel and chalk. */
+:root {
+  --floor: #e6ecf0;
+  --sheet: #ffffff;
+  --ink: #16202b;
+  --ink-soft: #4a5866;
+  --steel: #9fafbc;
+  --line: #c5d0d8;
+  --red: #c42f2d;
+  --blue: #1a55b3;
+  --yellow: #f3b61f;
+  --green: #1b6f47;
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --gap: 1.25rem;
+  --column: 40rem;
+}

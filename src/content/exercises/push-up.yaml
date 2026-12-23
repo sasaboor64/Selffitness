@@ -1,0 +1,26 @@
+name: Push-up
+order: 2
+figure: push-up
+equipment: No equipment
+summary: The simplest way to train your chest anywhere, and a good test of whole-body control.
+mainMuscle: Chest
+alsoWorks: [Front of shoulders, Back of upper arms, Core]
+bodyweight: true
+setup:
+  - Put your hands on the floor slightly wider than your shoulders, fingers forward.
+  - Step your feet back until your body makes one line from head to heels.
+  - Squeeze your glutes and brace your middle as if someone might poke it.
+steps:
+  - Breathe in and lower your whole body together, letting your elbows travel back at about 45 degrees from your sides.
+  - Stop when your chest is a few centimetres from the floor, or sooner if your hips start to drop.
+  - Push the floor away and breathe out until your arms are straight.
+mistakes:
+  - error: Hips sag towards the floor.
+    fix: Tighten your glutes before each rep. If they still sag, raise your hands on a bench.
+  - error: Elbows point straight out to the sides.
+    fix: Turn your hands out a few degrees and tuck your elbows halfway towards your ribs.
+  - error: Only the head goes down.
+    fix: Look at a spot just ahead of your fingers and lead with your chest.
+easier: { text: Raise your hands, exercise: incline-push-up }
+harder: { text: Slow the way down to four seconds, or wear a loaded backpack. }
+stopIf: You feel sharp pain in a wrist, elbow or shoulder, or your lower back starts to ache.

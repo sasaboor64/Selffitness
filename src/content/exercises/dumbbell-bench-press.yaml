@@ -1,0 +1,25 @@
+name: Dumbbell bench press
+order: 4
+figure: dumbbell-bench-press
+equipment: Dumbbells
+summary: Each arm does its own share, so neither side can hide. You can also train it alone without a rack.
+mainMuscle: Chest
+alsoWorks: [Front of shoulders, Back of upper arms]
+setup:
+  - Sit on the end of a flat bench with a dumbbell upright on each thigh.
+  - Lie back and use your knees to help bring the dumbbells to your chest.
+  - Plant both feet and pull your shoulder blades gently back and down.
+steps:
+  - Press the dumbbells up until your arms are straight and the weights sit above your shoulders.
+  - Breathe in and lower them for about two seconds to the sides of your chest, keeping your forearms upright.
+  - Press back up and breathe out, without banging the dumbbells together.
+mistakes:
+  - error: Wrists bend back under the weight.
+    fix: Hold the handle low in your palm and point your knuckles at the ceiling.
+  - error: Dumbbells drift out wide.
+    fix: Keep each hand stacked above its elbow all the way down.
+  - error: Dropping the weights from arm's length after the last rep.
+    fix: Lower them to your chest, bring your knees up to meet them and rock forward to sit.
+easier: { text: Use a guided path, exercise: machine-chest-press }
+harder: { text: Tilt the bench, exercise: incline-dumbbell-press }
+stopIf: You feel sharp or pinching pain in a shoulder, or you cannot control the weight on the way down.

@@ -1,0 +1,25 @@
+name: Machine chest press
+order: 3
+figure: machine-chest-press
+equipment: Machine
+summary: The machine guides the path, so you can learn what a hard set feels like without balancing a weight.
+mainMuscle: Chest
+alsoWorks: [Front of shoulders, Back of upper arms]
+setup:
+  - Adjust the seat so the handles line up with the middle of your chest.
+  - Sit with your back and head against the pad and both feet flat.
+  - Pick a light weight for the first set, then check that the pin is fully in.
+steps:
+  - Grip the handles and push forward until your arms are straight but not snapped tight.
+  - Breathe in and let the handles come back for about two seconds.
+  - Stop just before the weights touch, then push again and breathe out.
+mistakes:
+  - error: Seat too low, so the hands start level with the neck.
+    fix: Raise the seat until the handles meet the middle of your chest.
+  - error: Shoulders roll forward at the end of the push.
+    fix: Keep them against the pad and let only your arms travel.
+  - error: Letting the weights crash between reps.
+    fix: Slow the return. If you cannot, take the pin up one place.
+easier: { text: Move the pin to a lighter weight. }
+harder: { text: Balance the load yourself, exercise: dumbbell-bench-press }
+stopIf: You feel sharp or pinching pain in a shoulder, even after adjusting the seat.

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const questions = [
+  'Do you have a heart condition, high blood pressure, diabetes, or another long-term illness?',
+  'Do you get chest pain, dizziness, fainting, or unusual breathlessness, at rest or when you are active?',
+  'Do you have a bone, joint or muscle injury that lifting could make worse?',
+  'Are you pregnant, or have you given birth or had surgery in the past six months?',
+  'Do you take medicine that affects your heart, blood pressure or balance?',
+];
+---
+
+<Base title="Check you are ready" description="Five questions to answer before you start training.">
+  <div class="page">
+    <h1>Check you are ready to train</h1>
+    <p class="lead intro">Answer five questions. Your answers are not saved or sent anywhere. This course is for adults aged 18 and over.</p>
+
+    <form id="ready">
+      {questions.map((question, index) => (
+        <fieldset>
+          <legend>{question}</legend>
+          <div class="pair">
+            <label class="choice"><input type="radio" name={`q${index}`} value="no" required /> No</label>
+            <label class="choice"><input type="radio" name={`q${index}`} value="yes" /> Yes</label>
+          </div>
+        </fieldset>
+      ))}
+      <button class="button" type="submit" disabled>See my result</button>
+    </form>
+
+    <div role="status">
+      <p class="notice stop" id="see-doctor" hidden>
+        <strong>Talk to a doctor before you start.</strong> You answered yes to at least one question. Tell them you plan to begin
+        lifting weights, and ask if there is anything to avoid. You can still read the lessons now.
+      </p>
+      <p class="notice good" id="go-ahead" hidden>
+        <strong>Nothing here suggests you need to wait.</strong> Start light, and stop if something feels wrong.
+        <a href={url('/')}>Go to the lessons</a>
+      </p>
+    </div>
+
+    <p class="section">
+      <strong>Get emergency help</strong> if you have chest pain or pressure, faint, or cannot catch your breath during or after exercise.
+      This check does not replace advice from a doctor.
+    </p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#ready')!;
+  const seeDoctor = document.querySelector<HTMLElement>('#see-doctor')!;
+  const goAhead = document.querySelector<HTMLElement>('#go-ahead')!;
+
+  form.querySelector('button')!.disabled = false;
+  form.addEventListener('change', () => {
+    seeDoctor.hidden = goAhead.hidden = true;
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const anyYes = [...new FormData(form).values()].includes('yes');
+    seeDoctor.hidden = !anyYes;
+    goAhead.hidden = anyYes;
+  });
+</script>
+
+<style>
+  .intro { margin-top: 1rem; }
+  form { margin: 2rem 0 1.25rem; }
+  fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; }
+  legend { padding: 0; margin-bottom: 0.6rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+</style>

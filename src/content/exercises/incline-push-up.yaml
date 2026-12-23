@@ -1,0 +1,26 @@
+name: Incline push-up
+order: 1
+figure: incline-push-up
+equipment: No equipment
+summary: A push-up with your hands raised. The higher your hands, the lighter it feels.
+mainMuscle: Chest
+alsoWorks: [Front of shoulders, Back of upper arms, Core]
+bodyweight: true
+setup:
+  - Choose something that cannot slide or tip, such as a bench against a wall or a kitchen counter.
+  - Place your hands on the edge slightly wider than your shoulders.
+  - Walk your feet back until your body is one straight line.
+steps:
+  - Breathe in and bring your chest towards the edge, keeping your heels, hips and head in line.
+  - Pause for a moment when your chest is close to the edge.
+  - Push back until your arms are straight, breathing out as you go.
+mistakes:
+  - error: The support moves.
+    fix: Push it against a wall and test it with your weight before the first rep.
+  - error: Hips lead and the chest never gets close.
+    fix: Think of moving like a plank of wood, hinged at your toes.
+  - error: Shoulders creep up to the ears.
+    fix: Pull them down and make your neck long before you lower.
+easier: { text: Use a higher support, such as a counter or a wall. }
+harder: { text: Move your hands to the floor, exercise: push-up }
+stopIf: You feel sharp pain in a wrist, elbow or shoulder, or the support feels unsteady.

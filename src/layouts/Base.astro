@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { brand } from '../config/brand';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = brand.description } = Astro.props;
+const path = Astro.url.pathname;
+const home = url('/');
+const links = [
+  { href: home, label: 'Learn', here: path === home || path.startsWith(url('/lessons/')) },
+  { href: url('/exercises/'), label: 'Exercises', here: path.startsWith(url('/exercises/')) },
+  { href: url('/log/'), label: 'Log', here: path.startsWith(url('/log/')) },
+  { href: url('/progress/'), label: 'Progress', here: path.startsWith(url('/progress/')) },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title ? `${title} | ${brand.name}` : `${brand.name}: ${brand.tagline}`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={brand.themeColor} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <link rel="icon" href={url('/icons/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/icons/icon-192.png')} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <a class="brand" href={home}>{brand.name}</a>
+      <nav aria-label="Main">
+        {links.map((link) => (
+          <a href={link.href} aria-current={link.here ? 'page' : undefined}>{link.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+        navigator.serviceWorker.register(`${base}sw.js`, { scope: base });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 3; padding: 0.5rem 1rem; background: var(--sheet); }
+  header { background: var(--ink); }
+  .brand {
+    display: block; padding: 0.8rem var(--gap);
+    color: #fff; text-decoration: none; font-size: 1.125rem; font-weight: 800; font-stretch: 122%;
+  }
+  nav {
+    position: fixed; inset: auto 0 0; z-index: 2;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--ink); padding-bottom: env(safe-area-inset-bottom);
+  }
+  nav a {
+    display: grid; place-items: center; min-height: 3.75rem;
+    color: #d3dde5; text-decoration: none; font-size: 0.9375rem; font-weight: 600;
+    border-top: 5px solid transparent;
+  }
+  nav a[aria-current] { color: #fff; border-color: var(--yellow); }
+  header :focus-visible { outline-color: var(--yellow); outline-offset: -4px; }
+  @media (min-width: 48rem) {
+    header { display: flex; justify-content: space-between; align-items: stretch; padding-inline: 1rem; }
+    .brand { display: grid; place-items: center; }
+    nav { position: static; display: flex; padding: 0; }
+    nav a { padding-inline: 1.1rem; font-size: 1rem; }
+  }
+</style>

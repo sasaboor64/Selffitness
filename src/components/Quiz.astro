@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  lessonId: string;
+  questions: CollectionEntry<'lessons'>['data']['quiz'];
+}
+const { lessonId, questions } = Astro.props;
+---
+
+<div class="quiz" data-quiz={lessonId}>
+  {questions.map((question, index) => (
+    <form data-question={question.id} data-answer={question.answer}>
+      <fieldset>
+        <legend>{index + 1}. {question.prompt}</legend>
+        <div class="choices">
+          {question.options.map((option, value) => (
+            <label class="choice">
+              <input type="radio" name={question.id} value={value} required />
+              <span>{option}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <button class="button quiet" type="submit" disabled>Check answer</button>
+      <div role="status" class="result"><p class="notice" hidden><strong></strong> <span>{question.explain}</span></p></div>
+    </form>
+  ))}
+</div>
+
+<script>
+  import { progress } from '../lib/progress';
+
+  for (const quiz of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const forms = [...quiz.querySelectorAll('form')];
+    const correct = new Set<string>();
+
+    for (const form of forms) {
+      const questionId = form.dataset.question!;
+      const notice = form.querySelector<HTMLElement>('.notice')!;
+      const button = form.querySelector('button')!;
+
+      // Disabled in the HTML so an early tap cannot submit the form before this script runs.
+      button.disabled = false;
+      form.addEventListener('change', () => {
+        if (!correct.has(questionId)) notice.hidden = true;
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const isCorrect = new FormData(form).get(questionId) === form.dataset.answer;
+        notice.querySelector('strong')!.textContent = isCorrect ? 'Correct.' : 'Not quite.';
+        notice.classList.toggle('good', isCorrect);
+        notice.classList.toggle('stop', !isCorrect);
+        notice.hidden = false;
+        button.textContent = isCorrect ? 'Correct' : 'Try again';
+
+        if (isCorrect) {
+          correct.add(questionId);
+          button.hidden = true;
+          form.querySelector('fieldset')!.disabled = true;
+        }
+        await progress.recordAnswer({ questionId, lessonId: quiz.dataset.quiz!, correct: isCorrect });
+        if (isCorrect && correct.size === forms.length) {
+          document.dispatchEvent(new CustomEvent('quiz:passed'));
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  form { padding-block: 1.5rem; border-top: 2px solid var(--line); }
+  .quiz { margin-top: 1.25rem; }
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 0.75rem; font-size: 1.125rem; line-height: 1.4; }
+</style>

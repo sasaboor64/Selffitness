@@ -1,0 +1,99 @@
+---
+title: Sets, reps and rest
+module: Training basics
+order: 1
+outcome: Read any workout and know what to lift, how many times, and how long to wait.
+minutes: 6
+quiz:
+  - id: srr-read-plan
+    prompt: A plan says "Chest press, 3 × 10". What do you do?
+    options:
+      - 10 sets of 3 reps
+      - 3 sets of 10 reps, with a rest between sets
+      - 30 reps without stopping
+    answer: 1
+    explain: Sets come first, then reps. You do 10 reps, rest, and repeat until you have done it three times.
+  - id: srr-short-rest
+    prompt: You rest 30 seconds and your next set of chest press drops from 10 reps to 5. What is the best fix?
+    options:
+      - Rest for two to three minutes before the next set
+      - Keep the short rest, because being out of breath builds more muscle
+      - Skip the remaining sets
+    answer: 0
+    explain: A longer rest lets you repeat good sets. Feeling breathless is not the goal of lifting.
+  - id: srr-rep-range
+    prompt: Why does a beginner plan often use 8 to 12 reps?
+    options:
+      - Muscle does not grow outside that range
+      - It is the only range that is safe
+      - It is heavy enough to work and light enough to practise with
+    answer: 2
+    explain: Muscle can grow across a wide span of reps. The middle is simply a practical place to learn.
+  - id: srr-warm-up-count
+    prompt: You do one light set of 10 before three hard sets. How many working sets go in your log?
+    options:
+      - Three
+      - Four
+      - One
+    answer: 0
+    explain: Warm-up sets prepare you, but they are too easy to count. Log the three hard ones.
+task:
+  id: srr-task
+  title: Time your rests
+  detail: At your next workout, do two sets of one chest exercise. Rest for two full minutes between them, using a clock, and write down the reps you got in each set.
+---
+
+import SetTimeline from '../../components/SetTimeline.astro';
+
+Every lifting plan is written in the same short code. Once you can read it, you can walk into any gym, open any workout and know what to do.
+
+## Reps
+
+A **rep** is one complete movement: down and up, or out and back. If you lower yourself in a push-up and press back up, that is one rep.
+
+A rep has two halves, and both count. Take about two seconds to lower the weight, then lift it with purpose. Dropping quickly wastes half the work and makes the exercise harder to control. If you can stop the weight at any point on the way down, your speed is right.
+
+A rep only counts if it looks like the others. Once you have to twist, bounce or cut the movement short, you are no longer doing the same exercise.
+
+## Sets
+
+A **set** is a group of reps done without putting the weight down. "3 × 10" means three sets of ten reps. Sets always come first.
+
+Not every set is equal. A **warm-up set** is light practice that gets your joints and your technique ready. A **working set** is hard enough that you could only manage a few more reps. Your body adapts to working sets, so those are the ones you count.
+
+As a beginner, two working sets of an exercise are plenty to start with. You will add more later, when you recover well and need a bigger push. Doing five or six from day one mostly buys you soreness.
+
+## How many reps?
+
+Muscle can grow from sets of 5 and from sets of 25, as long as the set is hard by the end. So why do beginner plans gather around 8 to 12?
+
+- **Fewer than 6 reps** needs a heavy weight. That is useful for strength, but it leaves little room for error while you are still learning.
+- **More than 15 reps** works too, but the burning feeling often stops you before the muscle has had enough.
+- **8 to 12 reps** gives you plenty of practice with a weight you can control.
+
+Treat the range as a target, not a rule. If your plan says 8 to 12 and you get 9, that is a good set.
+
+## Rest
+
+Rest is part of the workout. During a set your muscles use up fuel that they can only rebuild when you stop. Go again too early and you will manage fewer reps, which means less useful work.
+
+<SetTimeline />
+
+Use these as a starting point:
+
+- **Two to three minutes** after big movements that use several joints, such as presses, squats and rows.
+- **One to two minutes** after smaller movements, such as curls.
+
+Two minutes feels long when you are standing still. Use a clock, because most people guess short. You are ready when your breathing has settled and you feel you could match your last set.
+
+If you are short of time, do not squeeze the rest. Pair two exercises that use different muscles, such as a chest press and a leg exercise, and move between them. One area rests while the other works.
+
+## Putting it together
+
+Suppose your plan says:
+
+> Machine chest press, 2 × 8–12, rest 2 min
+
+You do one light warm-up set. You then choose a weight you can press between 8 and 12 times, do your reps and put it down. You rest for two minutes, do it again and write down both numbers. That is the whole exercise finished, in about seven minutes.
+
+The code leaves one question open: how heavy should the weight be? That is the next lesson.

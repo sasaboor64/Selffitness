@@ -1,0 +1,91 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import ExerciseFigure from '../../components/ExerciseFigure.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getCollection('exercises')).map((exercise) => ({
+    params: { id: exercise.id },
+    props: { exercise },
+  }));
+}
+
+const { exercise } = Astro.props;
+const { data } = exercise;
+const alsoWorks = data.alsoWorks.map((item, index) => (index ? item.toLowerCase() : item)).join(', ');
+const options = await Promise.all(
+  [
+    { label: 'Easier', ...data.easier },
+    { label: 'Harder', ...data.harder },
+  ].map(async (option) => ({
+    ...option,
+    target: option.exercise && (await getEntry(option.exercise)),
+  })),
+);
+---
+
+<Base title={data.name} description={data.summary}>
+  <article class="page">
+    <header class="stack">
+      <h1>{data.name}</h1>
+      <p class="lead">{data.summary}</p>
+    </header>
+
+    <div class="figures">
+      <figure>
+        <ExerciseFigure name={data.figure} phase="start" label={`${data.name}, arms straight`} />
+        <figcaption>Arms straight</figcaption>
+      </figure>
+      <figure>
+        <ExerciseFigure name={data.figure} phase="finish" label={`${data.name}, arms bent`} />
+        <figcaption>Arms bent</figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Main muscle</dt><dd>{data.mainMuscle}</dd></div>
+      <div><dt>Also works</dt><dd>{alsoWorks}</dd></div>
+      <div><dt>You need</dt><dd>{data.equipment}</dd></div>
+    </dl>
+
+    <section class="section prose"><h2>Set up</h2><ul>{data.setup.map((item) => <li>{item}</li>)}</ul></section>
+    <section class="section prose"><h2>Do the rep</h2><ol>{data.steps.map((item) => <li>{item}</li>)}</ol></section>
+
+    <section class="section">
+      <h2>Fix common mistakes</h2>
+      <dl class="mistakes">
+        {data.mistakes.map((mistake) => <div><dt>{mistake.error}</dt><dd>{mistake.fix}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="section">
+      <h2>Make it easier or harder</h2>
+      <dl class="facts">
+        {options.map(({ label, text, target }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{text}{target && <> with the <a href={url(`/exercises/${target.id}/`)}>{target.data.name.toLowerCase()}</a></>}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <p class="notice stop section"><strong>Stop if:</strong> {data.stopIf.charAt(0).toLowerCase() + data.stopIf.slice(1)}</p>
+    <p class="log"><a class="button" href={`${url('/log/')}?exercise=${exercise.id}`}>Log this exercise</a></p>
+  </article>
+</Base>
+
+<style>
+  .figures { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
+  figure { margin: 0; padding: 0.75rem; background: var(--sheet); border-radius: 6px; }
+  figcaption { margin-top: 0.4rem; font-weight: 650; text-align: center; }
+  @media (min-width: 34rem) { .figures { grid-template-columns: 1fr 1fr; } }
+  dl { margin: 1.5rem 0 0; }
+  dd { margin: 0; }
+  .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-top: 2px solid var(--line); }
+  dt { font-weight: 700; }
+  .section > dl { margin-top: 1rem; }
+  .mistakes div + div { margin-top: 1.25rem; }
+  .log { margin-top: 1.5rem; }
+</style>

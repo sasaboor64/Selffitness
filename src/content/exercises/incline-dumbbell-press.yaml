@@ -1,0 +1,25 @@
+name: Incline dumbbell press
+order: 5
+figure: incline-dumbbell-press
+equipment: Dumbbells
+summary: Tilting the bench moves more of the work to the upper chest and shoulders.
+mainMuscle: Upper chest
+alsoWorks: [Front of shoulders, Back of upper arms]
+setup:
+  - Set the bench to a low angle, about 30 degrees. On most benches that is the first or second notch.
+  - Sit with a dumbbell on each thigh, then lie back and bring them to shoulder height.
+  - Keep your hips on the seat and both feet flat.
+steps:
+  - Press straight up towards the ceiling until your arms are straight.
+  - Breathe in and lower for about two seconds until the dumbbells are level with your upper chest.
+  - Press up again and breathe out, keeping your forearms upright.
+mistakes:
+  - error: The bench is too steep, so it becomes a shoulder press.
+    fix: Drop it a notch. You should feel your chest working as well as your shoulders.
+  - error: Lower back lifts far off the pad.
+    fix: Bring your feet closer, brace your middle and use lighter dumbbells.
+  - error: Starting with the weight you use on a flat bench.
+    fix: Begin lighter. Most people press less on an incline.
+easier: { text: Go back to a flat bench, exercise: dumbbell-bench-press }
+harder: { text: Pause for one second at the bottom of every rep. }
+stopIf: You feel sharp or pinching pain at the front of a shoulder.

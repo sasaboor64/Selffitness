@@ -1,0 +1,102 @@
+---
+import { getCollection, render } from 'astro:content';
+import Barbell from '../../components/Barbell.astro';
+import Quiz from '../../components/Quiz.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((lesson, index) => ({
+    params: { id: lesson.id },
+    props: { lesson, lessons, next: lessons[index + 1] },
+  }));
+}
+
+const { lesson, lessons, next } = Astro.props;
+const { title, outcome, minutes, module, quiz, task } = lesson.data;
+const { Content } = await render(lesson);
+---
+
+<Base title={title} description={outcome}>
+  <article class="page">
+    <header class="stack">
+      <h1>{title}</h1>
+      <p class="lead">When you finish, you can: {outcome.charAt(0).toLowerCase() + outcome.slice(1)}</p>
+      <p class="soft">{module}, lesson {lesson.data.order}. About {minutes} minutes.</p>
+    </header>
+
+    <div class="prose section"><Content /></div>
+
+    <section class="section">
+      <h2>Check what you learned</h2>
+      <p class="soft">Answer all {quiz.length} correctly to finish the lesson. You can try again as often as you like.</p>
+      <Quiz lessonId={lesson.id} questions={quiz} />
+    </section>
+
+    <section class="section" id="task" data-task={task.id}>
+      <h2>At your next workout</h2>
+      <h3>{task.title}</h3>
+      <p>{task.detail}</p>
+      <label class="choice"><input type="checkbox" id="task-done" /> <span>I did this</span></label>
+      <p id="task-saved" class="soft" role="status"></p>
+      <p><a href={url('/log/')}>Open your log</a></p>
+    </section>
+  </article>
+
+  <section class="finish" id="finish" data-lesson={lesson.id} tabindex="-1" hidden>
+    <div class="page">
+      <h2>Lesson finished. That is another plate on the bar.</h2>
+      <Barbell lessons={lessons.map((item) => ({ id: item.id, order: item.data.order }))} />
+      {next ? (
+        <a class="button" href={url(`/lessons/${next.id}/`)}>Next: {next.data.title}</a>
+      ) : (
+        <a class="button" href={url('/log/')}>Log a workout</a>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { keepProgress, progress } from '../../lib/progress';
+
+  const finish = document.querySelector<HTMLElement>('#finish')!;
+  const lessonId = finish.dataset.lesson!;
+
+  async function showBar(newlyDone: boolean) {
+    for (const { lessonId: id } of await progress.lessons()) {
+      const slot = finish.querySelector(`[data-plate="${id}"]`);
+      slot?.classList.add('loaded');
+      if (newlyDone && id === lessonId) slot?.classList.add('sliding');
+    }
+    finish.hidden = false;
+  }
+
+  if ((await progress.lessons()).some((lesson) => lesson.lessonId === lessonId)) await showBar(false);
+
+  document.addEventListener('quiz:passed', async () => {
+    await progress.completeLesson(lessonId);
+    await showBar(true);
+    finish.focus({ preventScroll: true });
+    finish.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+    void keepProgress();
+  });
+
+  const taskId = document.querySelector<HTMLElement>('#task')!.dataset.task!;
+  const taskBox = document.querySelector<HTMLInputElement>('#task-done')!;
+  taskBox.checked = (await progress.tasks()).some((task) => task.taskId === taskId);
+  taskBox.addEventListener('change', async () => {
+    await progress.setTask(taskId, taskBox.checked);
+    document.querySelector('#task-saved')!.textContent = taskBox.checked ? 'Saved to your progress.' : '';
+  });
+</script>
+
+<style>
+  #task > * + * { margin-top: 0.75rem; }
+  #task-saved:empty { display: none; }
+  .finish { background: var(--sheet); outline: none; }
+  .finish .page { padding-block: 2.5rem; }
+  .finish :global(.bar) { margin-block: 1.5rem; }
+</style>

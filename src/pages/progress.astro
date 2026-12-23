@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const lessons = await getCollection('lessons');
+---
+
+<Base title="Progress" description="See what you have done and keep a backup.">
+  <div class="page">
+    <h1>Your progress</h1>
+    <ul class="totals" data-lessons={lessons.length}>
+      <li id="lessons-done">No lessons finished yet</li>
+      <li id="tasks-done">No gym tasks done yet</li>
+      <li id="workouts-done">No workouts logged yet</li>
+    </ul>
+
+    <section class="section stack">
+      <h2>Keep a backup</h2>
+      <p>
+        Your progress is stored only in this browser. Clearing your browser data removes it, and some browsers clear sites
+        you have not opened for a while. Save a backup file and keep it somewhere safe.
+      </p>
+      <p class="soft" id="last-backup">You have not saved a backup yet.</p>
+      <button class="button" id="save" type="button">Save a backup</button>
+    </section>
+
+    <section class="section stack">
+      <h2>Restore a backup</h2>
+      <p>Use this on a new phone, or if your progress has gone missing.</p>
+      <label class="button quiet file"><input type="file" id="file" accept=".json,application/json" />Choose a backup file</label>
+      <div role="alert"><p class="notice stop" id="problem" hidden></p></div>
+      <div class="notice stack" id="confirm" hidden tabindex="-1">
+        <p id="contents"></p>
+        <p>Restoring replaces everything on this device.</p>
+        <button class="button" id="replace" type="button">Replace my progress</button>
+        <button class="link-button" id="cancel" type="button">Cancel</button>
+      </div>
+      <p id="restored" role="status"></p>
+    </section>
+  </div>
+</Base>
+
+<script src="../scripts/progress-page.ts"></script>
+
+<style>
+  .totals { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 1.25rem; font-weight: 650; }
+  .totals li { padding: 0.8rem 0; border-top: 2px solid var(--line); }
+  .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .file:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+  #cancel { margin-left: 1rem; }
+  #restored { color: var(--green); font-weight: 650; }
+</style>

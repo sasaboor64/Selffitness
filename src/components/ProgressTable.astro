@@ -1,0 +1,30 @@
+---
+const weeks = [
+  { week: 1, weight: '10 kg', reps: '9, 8', next: 'Add a rep' },
+  { week: 2, weight: '10 kg', reps: '11, 10', next: 'Add a rep' },
+  { week: 3, weight: '10 kg', reps: '12, 12', next: 'Add weight' },
+  { week: 4, weight: '12.5 kg', reps: '9, 8', next: 'Add a rep' },
+];
+---
+
+<figure>
+  <table>
+    <thead><tr><th>Week</th><th>Weight</th><th>Reps</th><th>Next time</th></tr></thead>
+    <tbody>
+      {weeks.map((row) => (
+        <tr class:list={{ step: row.next === 'Add weight' }}>
+          <td>{row.week}</td><td>{row.weight}</td><td>{row.reps}</td><td>{row.next}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption class="soft">Each hand holds the weight shown. The range is 8 to 12 reps.</figcaption>
+</figure>
+
+<style>
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.65rem 0.6rem; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: var(--ink); color: #fff; font-weight: 650; }
+  .step { background: #fdecc0; font-weight: 700; }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; line-height: 1.45; }
+</style>

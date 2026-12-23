@@ -1,0 +1,80 @@
+---
+import { poses, type Figure, type FigureName, type Point } from '../lib/figures';
+
+interface Props {
+  name: FigureName;
+  phase: 'start' | 'finish';
+  label: string;
+}
+
+const { name, phase, label } = Astro.props;
+const { equipment, load, [phase]: pose }: Figure = poses[name];
+const line = (...points: Point[]) => points.map((p) => p.join(',')).join(' ');
+const [hx, hy] = pose.hand;
+---
+
+<svg viewBox="0 0 300 190" role="img" aria-label={label}>
+  <line class="floor" x1="16" y1="178" x2="284" y2="178"></line>
+
+  <g class="kit">
+    {equipment === 'raised' && (
+      <>
+        <rect x="48" y="134" width="62" height="10" rx="3" />
+        <path d="M58 144v34M100 144v34" />
+      </>
+    )}
+    {equipment === 'flat' && (
+      <>
+        <rect x="54" y="126" width="128" height="10" rx="3" />
+        <path d="M72 136v42M164 136v42" />
+      </>
+    )}
+    {equipment === 'incline' && (
+      <>
+        <path class="pad" d="M88 88L150 143H190" />
+        <path d="M118 118v60M176 146v32" />
+      </>
+    )}
+    {equipment === 'machine' && (
+      <>
+        <path class="pad" d="M92 52V126M102 139H150" />
+        <path d="M92 126V178M128 142v36M92 52V14H153" />
+      </>
+    )}
+    {load === 'lever' && <path class="lever" d={`M153 14L${hx} ${hy}`} />}
+  </g>
+
+  {load === 'barbell' && <circle class="plate" cx={hx} cy={hy} r="27" />}
+
+  <g class="body">
+    <polyline class="leg" points={line(pose.hip, pose.knee, pose.ankle)} />
+    <path class="leg foot" d={`M${pose.ankle[0]} ${pose.ankle[1]}l${equipment === 'floor' || equipment === 'raised' ? '-6 8' : '14 4'}`} />
+    <polyline class="torso" points={line(pose.shoulder, pose.hip)} />
+    <circle cx={pose.head[0]} cy={pose.head[1]} r="13" />
+  </g>
+  <polyline class="arm-edge" points={line(pose.shoulder, pose.elbow, pose.hand)} />
+  <polyline class="arm" points={line(pose.shoulder, pose.elbow, pose.hand)} />
+
+  {load === 'barbell' && <circle class="bar-end" cx={hx} cy={hy} r="6" />}
+  {load === 'dumbbell' && <circle class="plate" cx={hx} cy={hy} r="12" />}
+  {load === 'lever' && <circle class="bar-end" cx={hx} cy={hy} r="6" />}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .floor { stroke: var(--ink); stroke-width: 2; }
+  .kit path { fill: none; stroke: var(--steel); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .kit .pad { stroke-width: 11; }
+  .kit rect { fill: var(--steel); }
+  .body { fill: var(--ink); stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+  .body polyline, .body path { fill: none; }
+  .body circle { stroke: none; }
+  .torso { stroke-width: 21; }
+  .leg { stroke-width: 14; }
+  .foot { stroke-width: 9; }
+  .arm-edge, .arm { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .arm-edge { stroke: var(--sheet); stroke-width: 15; }
+  .arm { stroke: var(--red); stroke-width: 11; }
+  .plate { fill: var(--blue); }
+  .bar-end { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+</style>

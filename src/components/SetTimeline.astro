@@ -1,0 +1,24 @@
+---
+const parts = [
+  { kind: 'work', label: 'Set 1' },
+  { kind: 'rest', label: 'Rest 2 min' },
+  { kind: 'work', label: 'Set 2' },
+  { kind: 'rest', label: 'Rest 2 min' },
+  { kind: 'work', label: 'Set 3' },
+];
+---
+
+<figure>
+  <div class="line">
+    {parts.map((part) => <span class={part.kind}>{part.label}</span>)}
+  </div>
+  <figcaption class="soft">Three sets of one exercise. You spend far more time resting than lifting.</figcaption>
+</figure>
+
+<style>
+  .line { display: flex; gap: 3px; font-size: 0.875rem; font-weight: 700; line-height: 1.2; text-align: center; }
+  .line span { display: grid; place-items: center; min-height: 4rem; padding: 0.25rem; }
+  .work { flex: 1; background: var(--red); color: #fff; border-radius: 5px; }
+  .rest { flex: 2.2; border-block: 2px solid var(--steel); }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; line-height: 1.45; }
+</style>

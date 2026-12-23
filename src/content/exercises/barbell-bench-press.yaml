@@ -1,0 +1,25 @@
+name: Barbell bench press
+order: 6
+figure: barbell-bench-press
+equipment: Barbell
+summary: Lets you lift more and add weight in small steps. It needs a rack, and safety bars or a spotter.
+mainMuscle: Chest
+alsoWorks: [Front of shoulders, Back of upper arms]
+setup:
+  - Set the safety bars just below chest height, or ask someone to spot you. Never press alone without one of these.
+  - Lie with your eyes under the bar, feet flat and shoulder blades pulled back and down.
+  - Grip the bar with your thumbs wrapped round it, wide enough that your forearms are upright at the bottom.
+steps:
+  - Lift the bar out of the rack and hold it above your shoulders with straight arms.
+  - Breathe in and lower it with control to the lower part of your chest.
+  - Touch lightly, then press up and slightly back until the bar is above your shoulders again.
+mistakes:
+  - error: Bouncing the bar off the chest.
+    fix: Lower for two seconds and let the bar rest there for a moment before you press.
+  - error: Thumbs on the same side as the fingers.
+    fix: Wrap them fully round. An open grip lets the bar roll out of your hands.
+  - error: Lifting your hips to finish a rep.
+    fix: Keep your hips on the bench. If you cannot, the set is over or the bar is too heavy.
+easier: { text: Use dumbbells, exercise: dumbbell-bench-press }
+harder: { text: Add the smallest plates you have once you reach the top of your rep range. }
+stopIf: You feel sharp pain in the shoulder or chest, or you have no safety bars and no spotter.
