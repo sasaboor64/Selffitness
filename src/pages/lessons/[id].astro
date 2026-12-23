@@ -1,20 +1,23 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Barbell from '../../components/Barbell.astro';
 import Quiz from '../../components/Quiz.astro';
 import Base from '../../layouts/Base.astro';
+import { getCourse } from '../../lib/course';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
-  return lessons.map((lesson, index) => ({
+  const steps = (await getCourse()).flatMap((module) =>
+    module.lessons.map((lesson) => ({ module, lesson })),
+  );
+  return steps.map(({ module, lesson }, index) => ({
     params: { id: lesson.id },
-    props: { lesson, lessons, next: lessons[index + 1] },
+    props: { module, lesson, next: steps[index + 1]?.lesson },
   }));
 }
 
-const { lesson, lessons, next } = Astro.props;
-const { title, outcome, minutes, module, quiz, task } = lesson.data;
+const { module, lesson, next } = Astro.props;
+const { title, outcome, minutes, quiz, task } = lesson.data;
 const { Content } = await render(lesson);
 ---
 
@@ -23,7 +26,8 @@ const { Content } = await render(lesson);
     <header class="stack">
       <h1>{title}</h1>
       <p class="lead">When you finish, you can: {outcome.charAt(0).toLowerCase() + outcome.slice(1)}</p>
-      <p class="soft">{module}, lesson {lesson.data.order}. About {minutes} minutes.</p>
+      <p class="soft">{module.name}, lesson {lesson.data.order} of {module.lessons.length}. About {minutes} minutes.</p>
+      {module.caution && <p class="notice">{module.caution}</p>}
     </header>
 
     <div class="prose section"><Content /></div>
@@ -35,19 +39,19 @@ const { Content } = await render(lesson);
     </section>
 
     <section class="section" id="task" data-task={task.id}>
-      <h2>At your next workout</h2>
+      <h2>{module.taskHeading}</h2>
       <h3>{task.title}</h3>
       <p>{task.detail}</p>
       <label class="choice"><input type="checkbox" id="task-done" /> <span>I did this</span></label>
       <p id="task-saved" class="soft" role="status"></p>
-      <p><a href={url('/log/')}>Open your log</a></p>
+      {module.usesLog && <p><a href={url('/log/')}>Open your log</a></p>}
     </section>
   </article>
 
   <section class="finish" id="finish" data-lesson={lesson.id} tabindex="-1" hidden>
     <div class="page">
       <h2>Lesson finished. That is another plate on the bar.</h2>
-      <Barbell lessons={lessons.map((item) => ({ id: item.id, order: item.data.order }))} />
+      <Barbell lessons={module.lessons.map((item) => ({ id: item.id, order: item.data.order }))} />
       {next ? (
         <a class="button" href={url(`/lessons/${next.id}/`)}>Next: {next.data.title}</a>
       ) : (

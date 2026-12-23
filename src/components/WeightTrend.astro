@@ -1,0 +1,35 @@
+---
+const mornings = [70.4, 69.8, 70.9, 70.1, 69.7, 70.6, 70.0, 70.5, 69.6, 70.3, 70.8, 69.9];
+const weeks = [0, 1, 2, 3].map((week) => {
+  const days = mornings.slice(week * 3, week * 3 + 3);
+  return days.reduce((sum, kg) => sum + kg, 0) / days.length;
+});
+const x = (index: number) => 52 + index * 23;
+const y = (kg: number) => 20 + (71.5 - kg) * 50;
+---
+
+<figure>
+  <svg viewBox="0 0 330 190" role="img" aria-label="Twelve morning weights jump between 69.6 and 70.9 kg, while the weekly averages stay close to 70.2 kg.">
+    {[71, 70, 69].map((kg) => (
+      <>
+        <line x1="40" x2="320" y1={y(kg)} y2={y(kg)} stroke="var(--line)" stroke-width="1.5" />
+        <text x="32" y={y(kg) + 4} text-anchor="end">{kg}</text>
+      </>
+    ))}
+    {mornings.map((kg, index) => <circle cx={x(index)} cy={y(kg)} r="4.5" fill="var(--steel)" />)}
+    <polyline points={weeks.map((kg, week) => `${x(week * 3 + 1)},${y(kg)}`).join(' ')} fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round" />
+    {weeks.map((kg, week) => (
+      <>
+        <circle cx={x(week * 3 + 1)} cy={y(kg)} r="6.5" fill="var(--blue)" />
+        <text x={x(week * 3 + 1)} y="180" text-anchor="middle">Week {week + 1}</text>
+      </>
+    ))}
+  </svg>
+  <figcaption class="soft">Body weight in kg. Grey dots are single mornings and the blue line is the weekly average. This person is holding steady.</figcaption>
+</figure>
+
+<style>
+  svg { display: block; width: 100%; padding: 0.5rem; background: var(--sheet); border-radius: 6px; }
+  text { font: 600 12px var(--font); fill: var(--ink); }
+  figcaption { margin-top: 0.6rem; font-size: 1rem; line-height: 1.45; }
+</style>

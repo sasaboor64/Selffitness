@@ -1,0 +1,95 @@
+---
+title: Set your protein target
+module: eating-for-training
+order: 2
+outcome: Work out your daily protein range and reach it with food you already like.
+minutes: 6
+quiz:
+  - id: syp-range
+    prompt: Anu weighs 60 kg and lifts three times a week. Which daily amount fits the range in this lesson?
+    options:
+      - 40 g
+      - 100 g
+      - 200 g
+    answer: 1
+    explain: The range is 1.4 to 2.0 g per kg, so 60 kg gives 84 to 120 g. An amount near 100 g sits in the middle.
+  - id: syp-spread
+    prompt: You need about 100 g a day. Which plan is easiest to stick to and works well?
+    options:
+      - All of it at dinner
+      - 25 g in each of four meals or snacks
+      - 100 g on training days and none on rest days
+    answer: 1
+    explain: Sharing it out gives your muscles regular material, and no single meal has to be huge. You need it on rest days too.
+  - id: syp-more
+    prompt: What happens if you eat far more protein than the top of the range?
+    options:
+      - Muscle keeps growing faster in proportion
+      - There is little or no extra benefit for most people
+      - You no longer need to train
+    answer: 1
+    explain: Past a point, extra protein is mostly extra food. Training is what makes use of it.
+  - id: syp-vegetarian
+    prompt: You do not eat meat, fish or eggs. What is the best approach?
+    options:
+      - Accept that you cannot build muscle
+      - Rely on rice alone
+      - Use several sources, such as soya, paneer, curd, dal and beans
+    answer: 2
+    explain: A mix covers all the building blocks. Soya and dairy make the total much easier to reach.
+task:
+  id: syp-task
+  title: Add one protein food
+  detail: Find the meal in your day with the least protein, which is often breakfast. Add one food from the table to it, and keep that up for a week.
+---
+
+import ProteinCalculator from '../../components/ProteinCalculator.astro';
+import ProteinFoods from '../../components/ProteinFoods.astro';
+
+If you change only one thing about how you eat, make it this. Many beginners train hard and eat too little protein to get the full benefit, often without knowing it.
+
+## Your range
+
+People who train regularly do well on **1.4 to 2.0 grams of protein per kilogram of body weight each day**. Someone who weighs 70 kg would aim for roughly 100 to 140 g.
+
+<ProteinCalculator />
+
+Treat it as a range, not an exam. The bottom is enough for most beginners. The upper half is useful when you are trying to lose weight, because it helps you hold on to muscle.
+
+If you carry a lot of extra body fat, this sum can give a number that is higher than you need. Use the weight you would be at a healthy size instead.
+
+More is not better without limit. Past the top of the range, most people gain nothing extra. If you have kidney disease, ask your doctor before you raise your protein at all.
+
+## Where it comes from
+
+<ProteinFoods />
+
+A few things stand out. Meat, fish and soya give you a lot in a small amount. Dal, milk and curd give you less each time, but you can have them several times a day. Rice and roti add a little, and those little amounts count towards your total.
+
+Nuts and peanut butter are often called protein foods. They do contain some, but most of their energy comes from fat. Enjoy them, but do not depend on them.
+
+## Share it across the day
+
+Aim for **20 to 40 g at each main meal**, then use a snack to fill any gap. There are two reasons for this. Your muscles can use a steady supply through the day, and it is far more comfortable than eating 100 g at dinner.
+
+Here is one vegetarian day that reaches about 100 g:
+
+- **Breakfast:** two slices of toast with 100 g of paneer, and a glass of milk, about 35 g
+- **Lunch:** a bowl of thick dal, rice and a small bowl of curd, about 25 g
+- **Snack:** a glass of milk and a piece of fruit, about 10 g
+- **Dinner:** a curry with 50 g of soya chunks, and two rotis, about 32 g
+
+And one with meat and eggs:
+
+- **Breakfast:** three eggs and two slices of toast, about 26 g
+- **Lunch:** 100 g of chicken with rice and vegetables, about 36 g
+- **Snack:** a glass of milk, about 9 g
+- **Dinner:** 100 g of fish with dal and roti, about 35 g
+
+You do not have to eat straight after training. Protein in a normal meal within a couple of hours before or after does the job.
+
+## Learn it once
+
+Counting every gram for life is not the goal. Count for three or four days, so that you learn what your usual portions contain. After that, most people can judge a plate by eye.
+
+If your total is far below your range, do not try to fix it overnight. Add one source to your weakest meal, let it become normal, and then look at the next one.
