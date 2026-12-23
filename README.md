@@ -18,6 +18,8 @@ npm run e2e       # builds the site and tests it on a phone-sized screen
 
 To host under a sub-path, set `SITE_BASE`, for example `SITE_BASE=/Selffitness/ npm run build`.
 
+Every push to `main` that passes the tests is published to GitHub Pages.
+
 ## Where things are
 
 | Path | What it holds |
